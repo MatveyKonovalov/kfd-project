@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://db:5432/exament}
+    username: ${SPRING_DATASOURCE_USERNAME:exament}
+    password: ${SPRING_DATASOURCE_PASSWORD:exament}
+    driver-class-name: org.postgresql.Driver

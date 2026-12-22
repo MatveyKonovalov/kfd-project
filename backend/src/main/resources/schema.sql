@@ -1,0 +1,54 @@
+CREATE TABLE IF NOT EXISTS student (
+  id VARCHAR(40) PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  exam_type VARCHAR(20) NOT NULL,
+  subject VARCHAR(80) NOT NULL,
+  target_score INTEGER NOT NULL,
+  exam_date DATE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS topics (
+  id VARCHAR(80) PRIMARY KEY,
+  title VARCHAR(180) NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  description VARCHAR(500) NOT NULL,
+  theory TEXT NOT NULL,
+  mastery DOUBLE PRECISION NOT NULL DEFAULT 0.2,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  correct_count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS tasks (
+  id VARCHAR(80) PRIMARY KEY,
+  topic_id VARCHAR(80) NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  prompt TEXT NOT NULL,
+  answer VARCHAR(120) NOT NULL,
+  explanation TEXT NOT NULL,
+  difficulty VARCHAR(20) NOT NULL,
+  estimated_minutes INTEGER NOT NULL,
+  FOREIGN KEY (topic_id) REFERENCES topics(id)
+);
+
+CREATE TABLE IF NOT EXISTS plan_items (
+  id VARCHAR(40) PRIMARY KEY,
+  topic_id VARCHAR(80) NOT NULL,
+  task_id VARCHAR(80),
+  item_type VARCHAR(20) NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  scheduled_date DATE NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'PLANNED',
+  priority INTEGER NOT NULL DEFAULT 1,
+  FOREIGN KEY (topic_id) REFERENCES topics(id)
+);
+
+CREATE TABLE IF NOT EXISTS attempts (
+  id VARCHAR(40) PRIMARY KEY,
+  task_id VARCHAR(80) NOT NULL,
+  topic_id VARCHAR(80) NOT NULL,
+  answer VARCHAR(120) NOT NULL,
+  is_correct BOOLEAN NOT NULL,
+  created_at TIMESTAMP NOT NULL,
+  FOREIGN KEY (task_id) REFERENCES tasks(id),
+  FOREIGN KEY (topic_id) REFERENCES topics(id)
+);

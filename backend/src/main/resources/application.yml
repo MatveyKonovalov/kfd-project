@@ -1,0 +1,22 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+spring:
+  application:
+    name: exament-plus-api
+  datasource:
+    url: jdbc:h2:mem:exament;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+  jackson:
+    default-property-inclusion: non_null
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

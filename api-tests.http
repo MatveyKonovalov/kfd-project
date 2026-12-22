@@ -1,0 +1,58 @@
+@base = http://localhost:8080
+
+### Health check
+GET {{base}}/api/health
+
+### Dashboard
+GET {{base}}/api/dashboard
+
+### Read goal
+GET {{base}}/api/goal
+
+### Update goal
+PUT {{base}}/api/goal
+Content-Type: application/json
+
+{
+  "examType": "ОГЭ",
+  "subject": "Математика",
+  "targetScore": 90,
+  "examDate": "2027-05-25"
+}
+
+### Diagnostic results (one attempt per topic)
+POST {{base}}/api/diagnostic
+Content-Type: application/json
+
+{
+  "answers": [
+    { "topicId": "geometry", "correct": 1, "total": 1 },
+    { "topicId": "equations", "correct": 0, "total": 1 },
+    { "topicId": "fractions", "correct": 1, "total": 1 },
+    { "topicId": "probability", "correct": 0, "total": 1 },
+    { "topicId": "functions", "correct": 1, "total": 1 }
+  ]
+}
+
+### Topics
+GET {{base}}/api/topics
+
+### Tasks
+GET {{base}}/api/tasks
+
+### Submit a correct answer for the isosceles triangle task
+POST {{base}}/api/tasks/geo-angle/submit
+Content-Type: application/json
+
+{
+  "answer": "70"
+}
+
+### Plan
+GET {{base}}/api/plan
+
+### Rebuild plan
+POST {{base}}/api/plan/rebuild
+
+### Statistics
+GET {{base}}/api/stats

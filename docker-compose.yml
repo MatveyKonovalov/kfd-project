@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: exament
+      POSTGRES_USER: exament
+      POSTGRES_PASSWORD: exament
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exament -d exament"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - exament-db:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    init: true
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/exament
+      SPRING_DATASOURCE_USERNAME: exament
+      SPRING_DATASOURCE_PASSWORD: exament
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${EXAMENT_PORT:-8088}:80"
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  exament-db:
